@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Happy Place ✨</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fff3f5 0%, #fbeff2 100%);
+            --primary-rose: #ff6584;
+            --dark-rose: #e04d6c;
+            --card-bg: rgba(255, 255, 255, 0.85);
+            --card-shadow: 0 15px 35px rgba(255, 101, 132, 0.08);
+            --text-main: #4a3f41;
+            --text-muted: #8a7a7d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg-gradient);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 40px 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            z-index: 10;
+        }
+
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+
+        h1 span {
+            color: var(--primary-rose);
+        }
+
+        p.subtitle {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+        }
+
+        .telemetry-badge {
+            display: inline-block;
+            background: rgba(255, 101, 132, 0.1);
+            color: var(--dark-rose);
+            font-size: 0.9rem;
+            font-weight: 700;
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 101, 132, 0.2);
+        }
+
+        .main-dashboard {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 25px;
+            max-width: 850px;
+            width: 100%;
+            z-index: 10;
+        }
+
+        @media (min-width: 768px) {
+            .main-dashboard {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .premium-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: var(--card-shadow);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 30px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .premium-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(255, 101, 132, 0.12);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .card-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+
+        .gift-reveal-box {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-radius: 18px;
+        }
+
+        .gift-envelope-cover {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary-rose), var(--dark-rose));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            padding: 25px;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 5;
+        }
+
+        .gift-envelope-cover p {
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            opacity: 0.95;
+        }
+
+        .universal-declaration-view {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 20px;
+            transform: scale(0.85);
+            opacity: 0;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 12px;
+        }
+
+        .premium-final-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--dark-rose);
+            line-height: 1.4;
+            text-shadow: 2px 2px 8px rgba(255, 101, 132, 0.15);
+            max-width: 260px;
+        }
+
+        .gift-reveal-box.revealed .gift-envelope-cover {
+            transform: scale(0) rotate(30deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .gift-reveal-box.revealed .universal-declaration-view {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        button {
+            background: var(--primary-rose);
+            color: white;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 12px 26px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 101, 132, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        button:hover {
+            background: var(--dark-rose);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(255, 101, 132, 0.3);
+        }
+
+        .runaway-btn {
+            background: white;
+            color: var(--dark-rose);
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: left 0.1s ease, top 0.1s ease, background 0.2s;
+        }
+        .runaway-btn:hover { background: #fff5f6; }
+
+        .love-note-view {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-main);
+            min-height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            transition: opacity 0.2s ease;
+            padding: 0 10px;
+        }
+
+        .game-canvas {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 14px;
+            border: 2px dashed rgba(255, 101, 132, 0.25);
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        .score-counter {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-rose);
+            margin-bottom: 12px;
+        }
+
+        .arcade-basket {
+            position: absolute;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.2rem;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .falling-drop {
+            position: absolute;
+            font-size: 1.6rem;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        .win-display-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            padding: 15px;
+        }
+
+        .win-headline {
+            font-size: 1.1rem;
+            color: var(--primary-rose);
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .replay-action-btn {
+            margin-top: 10px;
+            padding: 8px 20px;
+            font-size: 0.85rem;
+            background: transparent;
+            border: 1px solid var(--primary-rose);
+            color: var(--primary-rose);
+            box-shadow: none;
+        }
+        
+        .replay-action-btn:hover {
+            background: var(--primary-rose);
+            color: white;
+        }
+
+        .timeline-flow {
+            text-align: left;
+            width: 100%;
+            max-width: 600px;
+            margin-top: 15px;
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px dashed rgba(255, 101, 132, 0.3);
+        }
+
+        .timeline-node {
+            position: relative;
+            margin-bottom: 25px;
+        }
+
+        .timeline-node:last-child { margin-bottom: 0; }
+
+        .timeline-node::before {
+            content: '🌸';
+            position: absolute;
+            left: -31px;
+            top: 2px;
+            font-size: 0.9rem;
+        }
+
+        .node-date {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-rose);
+            margin-bottom: 4px;
+        }
+
+        .node-heading {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+        }
+
+        .node-body {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .bg-float-icon {
+            position: fixed;
+            bottom: -50px;
+            z-index: 1;
+            pointer-events: none;
+            animation: modernFloat 7s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes modernFloat {
+            0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0.6; }
+            100% { transform: translateY(-115vh) scale(1.1) rotate(180deg); opacity: 0; }
+        }
+
+        .burst-node {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1000;
+            animation: particleFadeOut 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes particleFadeOut {
+            0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(2); opacity: 0; }
+        }
+
+        footer {
+            margin-top: 50px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-align: center;
+            z-index: 5;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Our Story<span>.</span></h1>
+        <p class="subtitle">A little digital scrapbook made just for you</p>
+        <div class="telemetry-badge">💝 1.8 Years of Loving You</div>
+    </header>
+
+    <div class="main-dashboard">
+        
+        <div class="premium-card">
+            <div class="card-title">A Little Secret 🤫</div>
+            <div class="gift-reveal-box" id="giftFrameContainer">
+                <div class="gift-envelope-cover" id="envelopeWrapper">
+                    <div class="card-icon">🎁</div>
+                    <p>Click the button to open your surprise!</p>
+                    <button class="runaway-btn" id="interactiveTrollBtn" onclick="onGiftTriggerAttempt(event)">Open Me! ✨</button>
+                </div>
+                <div class="universal-declaration-view">
+                    <div class="premium-final-text">I love you in every universe.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">💌</div>
+            <div class="card-title">Little Reminders</div>
+            <div class="love-note-view" id="activeNoteDisplay">Click the button below to see a cute reason why I love you!</div>
+            <button onclick="rotateLoveNote()">Read a note ☁️</button>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">🎮</div>
+            <div class="card-title">Catch My Love!</div>
+            <div class="score-counter" id="liveScoreBoard">Hearts Collected: 0 / 10</div>
+            
+            <div class="game-canvas" id="interactiveCanvas">
+                <div class="arcade-basket" id="playerBasket">🧺</div>
+            </div>
+        </div>
+
+        <div class="premium-card">
+            <div class="card-icon">📅</div>
+            <div class="card-title">Our Favorite Days</div>
+            
+            <div class="timeline-flow">
+                <div class="timeline-node">
+                    <div class="node-date">19 October 2024</div>
+                    <div class="node-heading">The Day I Asked 💍</div>
+                    <div class="node-body">The absolute best day when I took a big breath, told you how much you mean to me, and asked you to be mine.</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="node-date">05 November 2024</div>
+                    <div class="node-heading">Our First Date ☕</div>
+                    <div class="node-body">I was so incredibly nervous, but as soon as I saw your gorgeous smile, my heart completely melted.</div>
+                </div>
+                <div class="timeline-node">
+                    <div class="node-date">And Ever Since...</div>
+                    <div class="node-heading">Every Single Day After 🥰</div>
+                    <div class="node-body">Your sweet laugh is my favorite sound in the whole world. Life is just so much brighter and happier with you by my side.</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        Made with love just for you sugarbunny • ♾️❤️
+    </footer>
+
+    <script>
+        const curatedLoveNotes = [
+            "Your sweet giggle is hands-down my favorite sound in the whole wide world! 🥰",
+            "You are my absolute safest cozy spot, my best friend, and my happy place all in one.",
+            "I love how completely beautiful and adorable you look in every single memory we share.",
+            "Thank you for being both my silly partner-in-crime and the love of my life. 🤍",
+            "Even on super busy or tough days, just thinking about you makes me smile instantly.",
+            "Every single little moment spent with you makes my entire life so much sweeter.",
+            "The way you think, talk, and look at the world always leaves me completely amazed by you.",
+            "Holding your hand and being near you is the most comforting, cozy feeling ever. 🧸",
+            "You handle everything with so much sweetness and grace, and I'm so lucky to grow up with you.",
+            "Whether we're talking for hours or just chilling in total silence, everything is better with you.",
+            "Your kindness is a beautiful superpower, and it makes my heart burst with happiness.",
+            "Out of all the paths in the giant universe, finding you is my biggest and greatest prize! 🏆"
+        ];
+
+        let internalNoteTracker = -1;
+        function rotateLoveNote() {
+            let activeSelection;
+            do { activeSelection = Math.floor(Math.random() * curatedLoveNotes.length); } while (activeSelection === internalNoteTracker);
+            internalNoteTracker = activeSelection;
+            const node = document.getElementById('activeNoteDisplay');
+            node.style.opacity = 0;
+            setTimeout(() => { node.innerText = curatedLoveNotes[activeSelection]; node.style.opacity = 1; }, 180);
+        }
+
+        const backgroundFloatTokens = ['❤️', '✨', '🌸', '🐰', '🦊', '🤍', '☁️'];
+        function deployBackgroundAestheticNode() {
+            const token = document.createElement('div');
+            token.classList.add('bg-float-icon');
+            token.innerText = backgroundFloatTokens[Math.floor(Math.random() * backgroundFloatTokens.length)];
+            token.style.left = Math.random() * 100 + 'vw';
+            token.style.animationDuration = Math.random() * 3 + 5 + 's';
+            token.style.fontSize = Math.random() * 10 + 18 + 'px';
+            document.body.appendChild(token);
+            setTimeout(() => token.remove(), 8000);
+        }
+        setInterval(deployBackgroundAestheticNode, 600);
+
+        const vectorBurstTokens = ['❤️', '💖', '✨', '🌸', '💝'];
+        function initiateVectorParticleBurst(coordX, coordY, limit = 6, customizedTokens = null) {
+            const tokenPool = customizedTokens || vectorBurstTokens;
+            for (let i = 0; i < limit; i++) {
+                const vector = document.createElement('div');
+                vector.classList.add('burst-node');
+                vector.innerText = tokenPool[Math.floor(Math.random() * tokenPool.length)];
+                vector.style.fontSize = Math.random() * 16 + 18 + 'px'; // Big kiss sizes
+                vector.style.left = coordX + 'px';
+                vector.style.top = coordY + 'px';
+                
+                const trajectoryAngle = Math.random() * Math.PI * 2;
+                const radiusSpreadDistance = Math.random() * 150 + 70; // Giant spread area
+                vector.style.setProperty('--dx', `${Math.cos(trajectoryAngle) * radiusSpreadDistance}px`);
+                vector.style.setProperty('--dy', `${Math.sin(trajectoryAngle) * radiusSpreadDistance}px`);
+                
+                document.body.appendChild(vector);
+                setTimeout(() => vector.remove(), 800);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if(e.target.tagName === 'BUTTON' || e.target.className.includes('game-canvas') || e.target.id === 'interactiveTrollBtn') return;
+            initiateVectorParticleBurst(e.pageX, e.pageY, 6);
+        });
+
+        let aggregateClickIndex = 0;
+        const teasePhrases = ["Nope! 😜", "Almost got it! ✨", "Too slow! 🐰", "Try again! 💕", "Catch me if you can! 🦊"];
+        const bigKissTokensPool = ['💋', '💖', '💋', '💝', '😘', '❤️', '💋'];
+
+        function onGiftTriggerAttempt(event) {
+            event.stopPropagation();
+            aggregateClickIndex++;
+            const elementBtn = document.getElementById('interactiveTrollBtn');
+            const boundariesContainer = document.getElementById('envelopeWrapper');
+            
+            if(aggregateClickIndex < 6) {
+                const horizontalDeltaMax = (boundariesContainer.clientWidth / 2) - (elementBtn.clientWidth / 2) - 15;
+                const verticalDeltaMax = (boundariesContainer.clientHeight / 2) - (elementBtn.clientHeight / 2) - 35;
+                
+                const generatedX = (Math.random() * 2 - 1) * horizontalDeltaMax;
+                const generatedY = (Math.random() * 2 - 1) * verticalDeltaMax + 20;
+                
+                elementBtn.style.left = `${generatedX}px`;
+                elementBtn.style.top = `${generatedY}px`;
+                elementBtn.innerText = teasePhrases[(aggregateClickIndex - 1) % teasePhrases.length];
+            } else {
+                elementBtn.style.left = '0px'; 
+                elementBtn.style.top = '0px'; 
+                
+                const calculationsRect = boundariesContainer.getBoundingClientRect();
+                
+                // GIANT EXPLOSION OF KISSES 
+                initiateVectorParticleBurst(
+                    calculationsRect.left + window.scrollX + (calculationsRect.width / 2), 
+                    calculationsRect.top + window.scrollY + (calculationsRect.height / 2), 
+                    95, // Massive amount of hearts & kisses
+                    bigKissTokensPool
+                );
+
+                setTimeout(() => { document.getElementById('giftFrameContainer').classList.add('revealed'); }, 350);
+            }
+        }
+
+        const targetCanvas = document.getElementById('interactiveCanvas');
+        const userBasketSprite = document.getElementById('playerBasket');
+        const trackingScoreView = document.getElementById('liveScoreBoard');
+        let currentInternalScore = 0;
+        let isArcadeRunning = true;
+        let backgroundTickerSpawningThread;
+
+        function renderBasketDisplacement(event) {
+            if(!isArcadeRunning) return;
+            const containerBoxRect = targetCanvas.getBoundingClientRect();
+            let relativeInputClientX = event.touches ? event.touches[0].clientX : event.clientX;
+            let dynamicLocalizedX = relativeInputClientX - containerBoxRect.left;
+            
+            if (dynamicLocalizedX < 25) dynamicLocalizedX = 25;
+            if (dynamicLocalizedX > containerBoxRect.width - 25) dynamicLocalizedX = containerBoxRect.width - 25;
+            userBasketSprite.style.left = `${dynamicLocalizedX}px`;
+        }
+        targetCanvas.addEventListener('mousemove', renderBasketDisplacement);
+        targetCanvas.addEventListener('touchmove', renderBasketDisplacement, { passive: true });
+
+        const objectItemTokensArray = ['❤️', '✨', '🌸', '🤍', '🍬', '⭐'];
+        
+        function spawnLoopingItemNode() {
+            if (!isArcadeRunning) return;
+            const droppingElement = document.createElement('div');
+            droppingElement.classList.add('falling-drop');
+            droppingElement.innerText = objectItemTokensArray[Math.floor(Math.random() * objectItemTokensArray.length)];
+            droppingElement.style.left = Math.random() * (targetCanvas.clientWidth - 25) + 'px';
+            droppingElement.style.top = '-35px';
+            targetCanvas.appendChild(droppingElement);
+
+            let progressiveTopAxisValue = -35;
+            const physicsVelocitySpeed = Math.random() * 2 + 2.5;
+
+            const trackingRuntimeThread = setInterval(() => {
+                if(!isArcadeRunning) { clearInterval(trackingRuntimeThread); droppingElement.remove(); return; }
+                progressiveTopAxisValue += physicsVelocitySpeed;
+                droppingElement.style.top = `${progressiveTopAxisValue}px`;
+                
+                const calculatedSpriteLeftEdge = userBasketSprite.offsetLeft - 25;
+                const calculatedSpriteRightEdge = userBasketSprite.offsetLeft + 25;
+                
+                if (progressiveTopAxisValue >= 180 && progressiveTopAxisValue <= 200) {
+                    const targetLocationOffsetLeft = droppingElement.offsetLeft;
+                    if (targetLocationOffsetLeft >= calculatedSpriteLeftEdge && targetLocationOffsetLeft <= calculatedSpriteRightEdge) {
+                        currentInternalScore++;
+                        trackingScoreView.innerText = `Hearts Collected: ${currentInternalScore} / 10`;
+                        clearInterval(trackingRuntimeThread);
+                        droppingElement.remove();
+                        if(currentInternalScore >= 10) { executeWinStateSequence(); }
+                        return;
+                    }
+                }
+                if (progressiveTopAxisValue > 230) { clearInterval(trackingRuntimeThread); droppingElement.remove(); }
+            }, 16);
+        }
+
+        function launchGameEngine() {
+            isArcadeRunning = true;
+            currentInternalScore = 0;
+            trackingScoreView.innerText = "Hearts Collected: 0 / 10";
+            targetCanvas.innerHTML = '';
+            targetCanvas.appendChild(userBasketSprite);
+            userBasketSprite.style.left = '50%';
+            backgroundTickerSpawningThread = setInterval(spawnLoopingItemNode, 850);
+        }
+
+        function executeWinStateSequence() {
+            isArcadeRunning = false;
+            clearInterval(backgroundTickerSpawningThread);
+            trackingScoreView.innerText = "Yay! You won! 🎉";
+            targetCanvas.innerHTML = `
+                <div class="win-display-wrapper">
+                    <div class="win-headline">You won my whole heart! ♾️❤️</div>
+                    <span style="font-size:2.2rem; margin-bottom: 5px;">✨🏆✨</span>
+                    <button class="replay-action-btn" onclick="launchGameEngine()">Play Again 🧸</button>
+                </div>`;
+        }
+
+        launchGameEngine();
+    </script>
+</body>
+</html>
